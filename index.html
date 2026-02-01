@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Day 6 – What I Never Say</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(to bottom, #141e30, #243b55);
+  color: #fff;
+  text-align: center;
+}
+
+.container {
+  max-width: 800px;
+  margin: auto;
+  padding: 40px 15px;
+}
+
+h1 {
+  font-size: 2.4rem;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  opacity: 0.8;
+  margin-bottom: 40px;
+}
+
+.card {
+  background: rgba(255,255,255,0.12);
+  border-radius: 18px;
+  padding: 30px;
+  margin: 25px 0;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+}
+
+input {
+  padding: 12px;
+  width: 80%;
+  max-width: 300px;
+  border-radius: 25px;
+  border: none;
+  font-size: 1rem;
+  text-align: center;
+  margin-top: 15px;
+}
+
+button {
+  margin-top: 15px;
+  padding: 12px 24px;
+  border-radius: 25px;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  background: #ffd369;
+  color: #333;
+}
+
+.hidden {
+  display: none;
+}
+
+.letter {
+  text-align: left;
+  line-height: 1.6;
+  font-size: 1.05rem;
+  white-space: pre-line;
+}
+
+.footer {
+  margin-top: 40px;
+  opacity: 0.8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>Day-6 🔐</h1>
+  <p class="subtitle">Solve this to read what I never say</p>
+
+  <!-- Puzzle -->
+  <div class="card">
+    <h2>The Puzzle</h2>
+    <p>
+      What is the one thing that saved you<br>
+      from every gadbad?
+    </p>
+
+    <input type="text" id="answer" placeholder="Type your answer">
+    <br>
+    <button onclick="checkAnswer()">Unlock</button>
+
+    <p id="wrong" class="hidden">Hmm… try again 😌</p>
+  </div>
+
+  <!-- Letter -->
+  <div class="card hidden" id="letterCard">
+    <h2>A letter I never planned to send</h2>
+    <div class="letter">
+Aman,
+
+I don’t say this out loud.
+Not because it doesn’t matter —
+but because it does.
+
+You irritate me.
+You test my patience.
+And somehow, you still feel like home.
+
+I know your chaos.
+I know your silence.
+I know the parts you don’t show anyone.
+
+And yes, I stop your gadbads —
+but more than that,
+I believe in you when you don’t.
+
+I don’t need credit.
+I don’t need promises.
+I just need you to keep growing.
+
+Some people come into life to stay.
+Some come to change us.
+
+You did both.
+
+— Badbad
+    </div>
+  </div>
+
+  <div class="footer">
+    Day-6 🤍  
+    <br>2 days to go…
+  </div>
+
+</div>
+
+<script>
+function checkAnswer() {
+  const ans = document.getElementById("answer").value.toLowerCase().trim();
+  const correctAnswers = ["badbad", "me", "you"];
+
+  if (correctAnswers.includes(ans)) {
+    document.getElementById("letterCard").classList.remove("hidden");
+    document.getElementById("wrong").classList.add("hidden");
+  } else {
+    document.getElementById("wrong").classList.remove("hidden");
+  }
+}
+</script>
+
+</body>
+</html>
